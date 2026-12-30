@@ -83,6 +83,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     bariloche: '/backgrounds/bariloche.jpg',
     chalten: '/backgrounds/el-chalten.jpg',
     cajon: '/backgrounds/cajon-del-azul.jpg',
+    hieloazul: '/backgrounds/hieloazul.jpg',
   };
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);

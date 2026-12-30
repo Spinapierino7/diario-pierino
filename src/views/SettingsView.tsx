@@ -333,22 +333,23 @@ export const SettingsView: React.FC = () => {
               <span>Transparencia ({Math.round((settings.bgSceneOpacity ?? 0.16) * 100)}%)</span>
               <input
                 type="range"
-                min={0.05}
-                max={0.45}
+                min={0}
+                max={1}
                 step={0.01}
                 value={settings.bgSceneOpacity ?? 0.16}
                 onChange={(e) => updateSettings({ bgSceneOpacity: Number(e.target.value) })}
-                className="w-28 accent-[#5e735a]"
+                className="w-32 accent-[#5e735a]"
               />
             </label>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
             {(
               [
                 { id: 'none', label: 'Sin foto', img: '' },
                 { id: 'chalten', label: 'El Chaltén · Fitz Roy', img: '/backgrounds/el-chalten.jpg' },
                 { id: 'bariloche', label: 'Bariloche · Nahuel Huapi', img: '/backgrounds/bariloche.jpg' },
                 { id: 'cajon', label: 'Cajón del Azul', img: '/backgrounds/cajon-del-azul.jpg' },
+                { id: 'hieloazul', label: 'Hielo Azul', img: '/backgrounds/hieloazul.jpg' },
               ] as const
             ).map((sc) => {
               const active = (settings.bgScene ?? 'chalten') === sc.id;

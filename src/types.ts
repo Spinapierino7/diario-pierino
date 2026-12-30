@@ -289,8 +289,8 @@ export interface AppSettings {
   patternOpacity: number; // 0.08 a 0.55
   patternSize: number; // 16 a 36
   fontPreset: 'editorial' | 'serif' | 'clean';
-  bgScene?: 'none' | 'bariloche' | 'chalten' | 'cajon';
-  bgSceneOpacity?: number; // 0.05 a 0.45
+  bgScene?: 'none' | 'bariloche' | 'chalten' | 'cajon' | 'hieloazul';
+  bgSceneOpacity?: number; // 0 a 1
   showArgDetails: boolean;
   showSubtleFandom: boolean;
   currency: string;
