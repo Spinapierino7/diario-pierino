@@ -1,0 +1,18 @@
+{
+  "name": "Diario — Pierino Spina",
+  "short_name": "Diario",
+  "description": "Agenda digital personal de estudio, trabajo, hábitos, finanzas y vida personal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3EDE2",
+  "theme_color": "#3E2E23",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

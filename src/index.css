@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #f3ede2;
+  --bg-surface: #faf6ee;
+  --bg-surface-2: #ebe3d3;
+  --text-ink: #2b2119;
+  --text-muted: #6c5a4a;
+  --border-color: #d9cebc;
+  --accent: #4d3a2c;
+  --accent-soft: #e6ddd0;
+  --sage: #5e735a;
+  --sage-soft: #e0e7dc;
+  --danger: #9c4a42;
+  --danger-soft: #f2dedb;
+  --gold: #a68545;
+  --sky-arg: #6f9fb8;
+  --pattern-opacity: 0.22;
+  --pattern-size: 24px;
+  --font-display: 'Cormorant Garamond', 'Lora', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Tema alterno: Biblioteca de Salvia */
+[data-theme='salvia'] {
+  --bg-paper: #eef0ea;
+  --bg-surface: #f7f8f4;
+  --bg-surface-2: #e1e5da;
+  --text-ink: #222922;
+  --text-muted: #586557;
+  --border-color: #cbd2c2;
+  --accent: #496046;
+  --accent-soft: #dae2d6;
+  --sage: #3f573d;
+  --sage-soft: #d4dfd0;
+  --danger: #964941;
+  --danger-soft: #efe0dd;
+}
+
+/* Tema alterno: Café Vintage */
+[data-theme='espresso'] {
+  --bg-paper: #efe6d8;
+  --bg-surface: #f8f2e7;
+  --bg-surface-2: #e3d6c1;
+  --text-ink: #261a13;
+  --text-muted: #695040;
+  --border-color: #d1c0a7;
+  --accent: #6b442a;
+  --accent-soft: #e5d5c5;
+  --sage: #62725b;
+  --sage-soft: #dfe5d9;
+  --danger: #983f39;
+  --danger-soft: #f0dad6;
+}
+
+/* Tema alterno: Río de la Plata */
+[data-theme='rio'] {
+  --bg-paper: #f1efe9;
+  --bg-surface: #faf9f6;
+  --bg-surface-2: #e3e2dc;
+  --text-ink: #212529;
+  --text-muted: #596168;
+  --border-color: #cfcdc4;
+  --accent: #3d5d73;
+  --accent-soft: #dce5ec;
+  --sage: #58705a;
+  --sage-soft: #dde5dc;
+  --danger: #964a46;
+  --danger-soft: #f0dddb;
+}
+
+/* Modo oscuro verdaderamente oscuro, cómodo para leer de noche */
+.dark {
+  --bg-paper: #0e0c0a;
+  --bg-surface: #15120f;
+  --bg-surface-2: #1e1a16;
+  --text-ink: #e8e0d2;
+  --text-muted: #9e9181;
+  --border-color: #2c251f;
+  --accent: #c0a17b;
+  --accent-soft: #261f18;
+  --sage: #80967b;
+  --sage-soft: #1d241c;
+  --danger: #c46a61;
+  --danger-soft: #2c1b19;
+  --gold: #c9a864;
+  --sky-arg: #7fb2cc;
+}
+
+.dark[data-theme='salvia'] {
+  --bg-paper: #0b0e0b;
+  --bg-surface: #121612;
+  --bg-surface-2: #1a201a;
+  --border-color: #273026;
+  --accent: #95ad8f;
+  --accent-soft: #1b231a;
+}
+
+.dark[data-theme='espresso'] {
+  --bg-paper: #0d0907;
+  --bg-surface: #15100c;
+  --bg-surface-2: #1f1711;
+  --border-color: #2f231b;
+  --accent: #c79a72;
+  --accent-soft: #271d15;
+}
+
+.dark[data-theme='rio'] {
+  --bg-paper: #0a0d10;
+  --bg-surface: #111519;
+  --bg-surface-2: #192026;
+  --border-color: #252f37;
+  --accent: #8cb2c9;
+  --accent-soft: #18232b;
+}
+
+/* Tipografías seleccionables */
+[data-font='editorial'] {
+  --font-display: 'Cormorant Garamond', 'Lora', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+[data-font='serif'] {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lora', Georgia, serif;
+}
+[data-font='clean'] {
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+/* Fondo de papel artesanal (liso por defecto, configurable) */
+.paper-bg {
+  position: relative;
+  background-color: var(--bg-paper);
+}
+
+.paper-bg[data-paper='textured']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(var(--pattern-opacity) * 0.55);
+  background-image:
+    radial-gradient(rgba(77, 58, 44, 0.25) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(94, 115, 90, 0.14) 0.5px, transparent 0.5px);
+  background-size: 18px 18px, 31px 31px;
+  background-position: 0 0, 9px 11px;
+}
+
+.dark .paper-bg[data-paper='textured']::before {
+  opacity: calc(var(--pattern-opacity) * 0.35);
+  background-image:
+    radial-gradient(rgba(232, 224, 210, 0.14) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(128, 150, 123, 0.10) 0.5px, transparent 0.5px);
+}
+
+.paper-bg[data-paper='dotted'] {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text-muted) calc(var(--pattern-opacity) * 100%), transparent) 1.1px,
+    transparent 1.1px
+  );
+  background-size: var(--pattern-size) var(--pattern-size);
+}
+
+.paper-bg[data-paper='grid'] {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--text-muted) calc(var(--pattern-opacity) * 45%), transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--text-muted) calc(var(--pattern-opacity) * 45%), transparent) 1px,
+      transparent 1px
+    );
+  background-size: var(--pattern-size) var(--pattern-size);
+}
+
+.paper-bg[data-paper='lined'] {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--pattern-size) - 1px),
+    color-mix(in srgb, var(--text-muted) calc(var(--pattern-opacity) * 50%), transparent) 1px
+  );
+  background-size: 100% var(--pattern-size);
+}
+
+/* Textura sutil de hoja en tarjetas */
+.card-paper {
+  background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(42, 30, 22, 0.05);
+}
+
+.dark .card-paper {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+/* Inputs consistentes */
+.input-paper {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  color: var(--text-ink);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-paper:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+
+.input-paper::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-surface);
+  border-radius: 10px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: opacity 0.15s ease, transform 0.08s ease;
+}
+.btn-primary:hover {
+  opacity: 0.92;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.dark .btn-primary {
+  color: #120f0c;
+}
+
+.btn-sage {
+  background-color: var(--sage);
+  color: #faf8f3;
+  border-radius: 10px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: opacity 0.15s ease, transform 0.08s ease;
+}
+.btn-sage:hover {
+  opacity: 0.92;
+}
+.dark .btn-sage {
+  color: #0e110e;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-ink);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  transition: background-color 0.15s ease;
+}
+.btn-ghost:hover {
+  background-color: var(--bg-surface-2);
+}
+
+/* Scrollbar elegante */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Detalle sutil bandera argentina en el borde superior */
+.arg-ribbon {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sky-arg) 0%,
+    var(--sky-arg) 34%,
+    #f6f4ef 34%,
+    #f6f4ef 66%,
+    var(--sky-arg) 66%,
+    var(--sky-arg) 100%
+  );
+  opacity: 0.65;
+}
+.dark .arg-ribbon {
+  background: linear-gradient(
+    90deg,
+    #5f8ca3 0%,
+    #5f8ca3 34%,
+    #c8c2b7 34%,
+    #c8c2b7 66%,
+    #5f8ca3 66%,
+    #5f8ca3 100%
+  );
+  opacity: 0.45;
+}
+
+/* Fade suave de vistas */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-page {
+  animation: pageIn 0.22s ease-out;
+}
+
+/* Fondo fotográfico translúcido de montañas patagónicas */
+.scene-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  transition: opacity 0.35s ease, background-image 0.35s ease;
+  filter: sepia(0.14) saturate(0.75);
+}
+.dark .scene-backdrop {
+  filter: brightness(0.68) contrast(1.06) saturate(0.65);
+}
