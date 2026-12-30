@@ -8,10 +8,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Cloud,
+  CloudOff,
   Flame,
   GraduationCap,
   Heart,
   Home,
+  Loader2,
   Mail,
   Map,
   Menu,
@@ -76,7 +79,16 @@ const NAV_GROUPS: NavGroup[] = [
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { state, setState, updateSettings, activeSection, setActiveSection } = useApp();
+  const {
+    state,
+    setState,
+    updateSettings,
+    activeSection,
+    setActiveSection,
+    cloudStatus,
+    cloudError,
+    syncNow,
+  } = useApp();
   const bgScene = state.settings.bgScene || 'none';
   const bgSceneOpacity = state.settings.bgSceneOpacity ?? 0.16;
   const sceneFile: Record<string, string> = {
@@ -373,6 +385,54 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
+              {/* Estado de sincronización en la nube */}
+              <button
+                onClick={() =>
+                  cloudStatus === 'synced' || cloudStatus === 'error'
+                    ? syncNow('auto')
+                    : setActiveSection('settings')
+                }
+                title={
+                  cloudStatus === 'synced'
+                    ? 'Sincronizado en la nube (tocá para actualizar)'
+                    : cloudStatus === 'syncing'
+                    ? 'Sincronizando con Supabase...'
+                    : cloudStatus === 'error'
+                    ? `Error de nube: ${cloudError || 'revisar configuración'}`
+                    : cloudStatus === 'signed_out'
+                    ? 'Iniciá sesión para sincronizar entre PC y celular'
+                    : 'Solo local — configurá Supabase en Apariencia y datos'
+                }
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-colors ${
+                  cloudStatus === 'synced'
+                    ? 'border-sage/40 bg-sage-soft/50 text-sage'
+                    : cloudStatus === 'syncing'
+                    ? 'border-accent/40 bg-accent-soft/60 text-accent'
+                    : cloudStatus === 'error'
+                    ? 'border-danger/40 bg-danger-soft/50 text-danger'
+                    : 'border-borderc bg-paper text-muted hover:text-ink'
+                }`}
+              >
+                {cloudStatus === 'syncing' ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : cloudStatus === 'synced' ? (
+                  <Cloud className="w-3.5 h-3.5" />
+                ) : (
+                  <CloudOff className="w-3.5 h-3.5" />
+                )}
+                <span className="hidden md:inline">
+                  {cloudStatus === 'synced'
+                    ? 'En la nube'
+                    : cloudStatus === 'syncing'
+                    ? 'Guardando...'
+                    : cloudStatus === 'error'
+                    ? 'Error nube'
+                    : cloudStatus === 'signed_out'
+                    ? 'Sin sesión'
+                    : 'Local'}
+                </span>
+              </button>
+
               <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-muted px-2.5 py-1 rounded-lg bg-surface-2/70">
                 <span>{clock}</span>
               </div>

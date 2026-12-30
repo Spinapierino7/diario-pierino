@@ -18,8 +18,6 @@ import { downloadFile, sha256Simple, todayISO } from '../utils/helpers';
 import {
   getEnvSupabaseConfig,
   getSupabaseClient,
-  pullStateFromCloud,
-  pushStateToCloud,
 } from '../lib/supabase';
 import { Badge, SectionHeader } from '../components/ui';
 
@@ -38,7 +36,16 @@ const MODULE_LABELS: { id: SectionId; label: string }[] = [
 ];
 
 export const SettingsView: React.FC = () => {
-  const { state, updateSettings, importState, resetAll, notify } = useApp();
+  const {
+    state,
+    updateSettings,
+    importState,
+    resetAll,
+    notify,
+    cloudStatus,
+    cloudError,
+    syncNow,
+  } = useApp();
   const fileRef = useRef<HTMLInputElement>(null);
   const [newPin, setNewPin] = useState('');
 
@@ -104,9 +111,8 @@ export const SettingsView: React.FC = () => {
     setCloudBusy(true);
     setCloudMsg('');
     try {
-      const { updatedAt } = await pushStateToCloud(supabase, cloudUser.id, state);
-      updateSettings({ lastCloudSync: updatedAt });
-      setCloudMsg(`Datos locales subidos (${new Date(updatedAt).toLocaleString('es-AR')}).`);
+      await syncNow('push');
+      setCloudMsg('Datos locales subidos a la nube.');
       notify('Sincronizado en la nube.');
     } catch (err) {
       setCloudMsg(err instanceof Error ? err.message : 'No se pudo subir a la nube.');
@@ -120,20 +126,7 @@ export const SettingsView: React.FC = () => {
     setCloudBusy(true);
     setCloudMsg('');
     try {
-      const remote = await pullStateFromCloud(supabase, cloudUser.id);
-      if (!remote) {
-        setCloudMsg('Todavía no hay datos guardados en tu cuenta en la nube.');
-        return;
-      }
-      const ok = window.confirm(
-        `Se encontró una copia en la nube del ${new Date(remote.updated_at).toLocaleString(
-          'es-AR'
-        )}. ¿Querés reemplazar los datos locales por esa copia? (Recomendado: exportá un respaldo JSON antes si tenés cambios sin subir.)`
-      );
-      if (!ok) return;
-      importState(remote.data);
-      updateSettings({ lastCloudSync: remote.updated_at });
-      setCloudMsg('Datos descargados desde la nube.');
+      await syncNow('pull');
     } catch (err) {
       setCloudMsg(err instanceof Error ? err.message : 'No se pudo descargar de la nube.');
     } finally {
@@ -639,12 +632,16 @@ export const SettingsView: React.FC = () => {
               <label className="flex items-center gap-2 text-xs text-ink cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={!!settings.cloudAutoSync}
+                  checked={settings.cloudAutoSync !== false}
                   onChange={(e) => updateSettings({ cloudAutoSync: e.target.checked })}
                   className="accent-[#5e735a]"
                 />
-                Activar auto-subida a la nube cada vez que hago un cambio
+                Sincronización automática bidireccional (PC ↔ celular)
               </label>
+
+              {cloudStatus === 'error' && cloudError && (
+                <p className="text-xs text-danger">Error de sincronización: {cloudError}</p>
+              )}
 
               {settings.lastCloudSync && (
                 <p className="text-[11px] text-muted">

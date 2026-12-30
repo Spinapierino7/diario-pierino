@@ -44,6 +44,7 @@ export function createInitialState(): AppState {
       geminiApiKey: '',
       supabaseUrl: '',
       supabaseAnonKey: '',
+      cloudAutoSync: true,
     },
     taskCategories: [
       { id: 'cat_uni', name: 'Universidad (UNS)', color: '#5e735a' },
